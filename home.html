@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head> 
+        <title>Home</title>
+        <link rel="stylesheet"  type= "text/css" href="{% static 'user/style.css' %}">
+    </head>
+    <body>
+        <div class = "header">
+            <h1>Email Management System</h1>
+            <a href="/user/logout" id="a" style="float: right; margin-right: 25px; text-decoration: none; font-size: 20px;
+            position: relative;bottom:50px; color:white">Welcome {{request.user.first_name}}{{request.user.last_name}},Logout </a>
+        </div>
+        <div class ="content">
+            { % if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+            <form method="post" action="/user/email_sender" enctype="multipart/form-data">
+                {% csrf_token %}
+                <table align="center" cellspacing ="0" cellpadding="10">
+                    <tr>
+                        <td>To</td>
+                        <td><input type="text" id="to" name ="to"></td>
+                    </tr>
+                    <tr>
+                        <td>Subject</td>
+                        <td><input type="text" id="subject" name ="subject"></td>
+                    </tr>
+                    <tr>
+                        <td>Message</td>
+                        
+                    </tr>
+                    <tr>
+                        <td>
+                            <textarea id="message" name="message"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Attachment</td>
+                        <td><input type="file" id="attachment" name="attachment"</td>
+                    </tr>
+                        
+                    <tr>
+                        <td colspan="2" align="center"><input type="submit" id="submit" name ="submit" value="Send"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        <div class="footer">
+            <center><p>&copy; 2025 Email Management System</p></center>
+        </div>
+        
+    </body>
+</html>

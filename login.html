@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head> 
+        <title>Register</title>
+        <link rel="stylesheet"  type= "text/css" href="{% static 'user/style.css' %}">
+    </head>
+    <body style="background-image: url('https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.vecteezy.com%2Ffree-videos%2Flogin-background%3Fpage%3D2&psig=AOvVaw0bmMBUviqfVoEH3FBSExnI&ust=1753367317329000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCKi9mLWY044DFQAAAAAdAAAAABAM');">
+        <div class = "header">
+            <h1>Email Management System</h1>
+
+        </div>
+        <div class ="content">
+            {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+            <form method="post" action="/user/login_check">
+                {% csrf_token %}
+                <table  border="1" align="center" cellspacing ="0" cellpadding="20">
+                    <tr>
+                        <td>Username</td>
+                        <td><input type="text" id="username" name ="username"></td>
+                    </tr>
+                    <tr>
+                        <td>Password</td>
+                        <td><input type="text" id="password" name ="password"></td>
+                    </tr>
+                   
+                    <tr>
+                        <td colspan="2" align="center"><input type="submit" id="submit" name ="submit" value="Login"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        <div class="footer">
+            <center><p>&copy; 2025 Email Management System</p></center>
+        </div>
+        
+    </body>
+</html>

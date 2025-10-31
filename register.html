@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head> 
+        <title>Register</title>
+        <link rel="stylesheet"  type= "text/css" href="{% static 'user/style.css' %}">
+    </head>
+    <body style="background-image: url('https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.vecteezy.com%2Ffree-videos%2Flogin-background&psig=AOvVaw0bmMBUviqfVoEH3FBSExnI&ust=1753367317329000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCKi9mLWY044DFQAAAAAdAAAAABAT');">
+        <div class = "header">
+            <h1>Email Management System</h1>
+        </div>
+        <div class ="content">
+            {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+            <form method="post" action="/user/store">
+                {% csrf_token %}
+                <table align="center" cellspacing ="0" cellpadding="10">
+                    <tr>
+                        <td>First Name</td>
+                        <td><input type="text" id="fname" name ="fname" pattern="[A-Za-z]+"></td>
+                    </tr>
+                    <tr>
+                        <td>Last Name</td>
+                        <td><input type="text" id="lname" name ="lname"></td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td><input type="text" id="email" name ="email"></td>
+                    </tr>
+                    <tr>
+                        <td>Username</td>
+                        <td><input type="text" id="username" name ="username"></td>
+                    </tr>
+                    <tr>
+                        <td>Password</td>
+                        <td><input type="text" id="password" name ="password"></td>
+                    </tr>
+                    <tr>
+                        <td>Confirm password</td>
+                        <td><input type="text" id="confirm_password" name ="confirm_password"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center"><input type="submit" id="submit" name ="submit"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        <div class="footer">
+            <center><p>&copy; 2025 Email Management System</p></center>
+        </div>
+        
+    </body>
+</html>
